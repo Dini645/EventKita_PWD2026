@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// role: "admin" | "user"
+model User {
+  id            String         @id @default(cuid())
+  name          String
+  email         String         @unique
+  passwordHash  String         @map("password_hash")
+  role          String         @default("user")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  registrations Registration[]
+
+  @@map("users")
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  createdAt DateTime @default(now()) @map("created_at")
+  events    Event[]
+
+  @@map("categories")
+}
+
+// status: "aktif" | "dibatalkan" | "selesai"
+model Event {
+  id            String         @id @default(cuid())
+  categoryId    String         @map("category_id")
+  category      Category       @relation(fields: [categoryId], references: [id])
+  title         String
+  description   String
+  location      String
+  eventDate     DateTime       @map("event_date")
+  quota         Int
+  status        String         @default("aktif")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  registrations Registration[]
+
+  @@map("events")
+}
+
+model Registration {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  eventId   String   @map("event_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, eventId])
+  @@map("registrations")
+}

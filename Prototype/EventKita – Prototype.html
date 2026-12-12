@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>EventKita – Prototype</title>
+<meta name="claude:search" content="Prototype aplikasi EventKita untuk mencari dan mendaftar event. Ada halaman daftar akun (nama, email, kata sandi) lalu halaman masuk untuk pengguna dan admin; pengguna mendaftar atau membatalkan event, admin menambah dan menghapus event. Tampilan memakai warna merah, putih, dan biru seperti bendera Thailand.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--red:#A51931;--blue:#2D2A4A;--bg:#F4F5F8;--card:#fff;--text:#1c1b2e;--muted:#5d5c73;--line:#dcdde8;--accent:#A51931;--onaccent:#fff;--soft:#eceaf4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14132a;--card:#1f1e3c;--text:#f4f5f8;--muted:#b0aecb;--line:#363561;--accent:#d7324d;--soft:#2a2951;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14132a;--card:#1f1e3c;--text:#f4f5f8;--muted:#b0aecb;--line:#363561;--accent:#d7324d;--soft:#2a2951;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.flag{height:14px;background:linear-gradient(#A51931 0 16.6%,#F4F5F8 0 33.3%,#2D2A4A 0 66.6%,#F4F5F8 0 83.3%,#A51931 0)}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3{margin:0;line-height:1.2}
+.brand{font-weight:800;font-size:22px;color:var(--text)}.brand b{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.login{max-width:420px;margin:40px auto}
+.tabs{display:flex;background:var(--soft);border-radius:10px;padding:4px;margin:16px 0}
+.tabs button{flex:1;border:0;background:none;color:var(--muted);padding:9px;border-radius:8px;font:600 14px inherit;cursor:pointer}
+.tabs button.on{background:#2D2A4A;color:#fff}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btn{border:0;border-radius:8px;padding:10px 16px;font:600 14px inherit;cursor:pointer;background:var(--accent);color:#fff}
+.btn.blue{background:#2D2A4A}.btn.ghost{background:none;color:var(--text);border:1px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.full{width:100%;margin-top:16px}
+.err{color:var(--accent);font-size:13px;min-height:18px;margin-top:10px}
+.demo{margin-top:14px;font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
+.demo button{background:none;border:0;color:var(--accent);font:600 13px inherit;cursor:pointer;padding:0;text-decoration:underline}
+header.top{background:#2D2A4A;color:#fff}
+header.top .in{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header.top .brand{color:#fff;margin-right:auto}header.top .brand b{color:#ff8fa3}
+.chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#A51931;color:#fff}
+header.top .btn.ghost{color:#fff;border-color:#ffffff55}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.stat{border-left:4px solid var(--accent)}.stat:nth-child(2){border-left-color:#2D2A4A}.stat:nth-child(3){border-left-color:var(--line)}
+.stat small{color:var(--muted)}.stat div{font-size:26px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:12px}
+.ev .cat{font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.ev h3{margin:6px 0;font-size:18px}.ev p{margin:2px 0;color:var(--muted);font-size:14px}
+.bar{height:6px;background:var(--soft);border-radius:9px;margin:12px 0 4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.sec{margin-top:28px}.sec h2{font-size:20px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end;margin-top:12px}
+.empty{color:var(--muted);font-size:14px;padding:8px 0}
+.ok{font-size:13px;margin-top:10px;padding:8px 10px;border-left:4px solid #2D2A4A;background:var(--soft);border-radius:6px}
+</style>
+</head>
+<body>
+<div class="flag"></div>
+<div id="app"></div>
+<script>
+let USERS=[];
+try{USERS=JSON.parse(localStorage.getItem('ek_users')||'[]')}catch(e){USERS=[]}
+const saveUsers=()=>{try{localStorage.setItem('ek_users',JSON.stringify(USERS))}catch(e){}};
+let events=[
+ {id:1,t:'Workshop Next.js untuk Pemula',d:'2027-01-18',l:'Yogyakarta',q:40,r:28,c:'Teknologi'},
+ {id:2,t:'Festival Kuliner Nusantara',d:'2027-01-25',l:'Jakarta',q:200,r:120,c:'Kuliner'},
+ {id:3,t:'Seminar Desain Antarmuka',d:'2027-02-02',l:'Bandung',q:60,r:60,c:'Desain'},
+ {id:4,t:'Konser Musik Akustik',d:'2027-02-14',l:'Surabaya',q:150,r:45,c:'Musik'}
+];
+let nextId=5,me=null,role='user',err='',msg='',mode='login',confirmId=null;
+const regs={};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>new Date(d+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+
+function loginView(){
+ if(mode==='register')return regView();
+ const adm=role==='admin';
+ return `<div class="wrap"><div class="login card">
+ <div class="brand">Event<b>Kita</b></div>
+ <p style="color:var(--muted);margin:6px 0 0">Masuk untuk mengelola atau mendaftar event.</p>
+ <div class="tabs" role="tablist">
+  <button class="${adm?'':'on'}" onclick="setRole('user')">Pengguna</button>
+  <button class="${adm?'on':''}" onclick="setRole('admin')">Admin</button>
+ </div>
+ <label for="em">Email</label><input id="em" type="email" autocomplete="username" placeholder="nama@eventkita.test">
+ <label for="pw">Kata sandi</label><input id="pw" type="password" autocomplete="current-password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+ <div class="err" role="alert">${esc(err)}</div>${msg?`<div class="ok">${esc(msg)}</div>`:''}
+ <button class="btn full ${adm?'blue':''}" onclick="doLogin()">Masuk sebagai ${adm?'Admin':'Pengguna'}</button>
+ <div class="demo">Belum punya akun? <button onclick="go('register')">Daftar akun</button></div>
+ </div></div>`;
+}
+function setRole(r){role=r;err='';render()}
+function go(m){mode=m;err='';msg='';render()}
+function regView(){
+ const adm=role==='admin';
+ return `<div class="wrap"><div class="login card">
+ <div class="brand">Event<b>Kita</b></div>
+ <p style="color:var(--muted);margin:6px 0 0">Buat akun baru dulu, lalu masuk dengan akun tersebut.</p>
+ <div class="tabs">
+  <button class="${adm?'':'on'}" onclick="setRole('user')">Pengguna</button>
+  <button class="${adm?'on':''}" onclick="setRole('admin')">Admin</button>
+ </div>
+ <label for="rn">Nama</label><input id="rn" autocomplete="name" placeholder="Nama lengkap">
+ <label for="em">Email</label><input id="em" type="email" autocomplete="username" placeholder="nama@email.com">
+ <label for="pw">Kata sandi (min. 6 karakter)</label><input id="pw" type="password" autocomplete="new-password">
+ <label for="pc">Ulangi kata sandi</label><input id="pc" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')doRegister()">
+ <div class="err" role="alert">${esc(err)}</div>
+ <button class="btn full ${adm?'blue':''}" onclick="doRegister()">Daftar sebagai ${adm?'Admin':'Pengguna'}</button>
+ <div class="demo">Sudah punya akun? <button onclick="go('login')">Masuk</button></div>
+ </div></div>`;
+}
+function doRegister(){
+ const n=$('#rn').value.trim(),e=$('#em').value.trim().toLowerCase(),p=$('#pw').value,c=$('#pc').value;
+ if(!n||!e||!p||!c){err='Semua kolom wajib diisi.';return render(true)}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){err='Format email tidak valid.';return render(true)}
+ if(p.length<6){err='Kata sandi minimal 6 karakter.';return render(true)}
+ if(p!==c){err='Ulangi kata sandi tidak sama.';return render(true)}
+ if(USERS.some(u=>u.email===e)){err='Email sudah terdaftar. Silakan masuk.';return render(true)}
+ USERS.push({email:e,pw:p,name:n,role});saveUsers();
+ mode='login';err='';msg='Akun berhasil dibuat. Silakan masuk dengan akun Anda.';render(true);
+}
+function doLogin(){
+ const e=$('#em').value.trim().toLowerCase(),p=$('#pw').value;
+ if(!e||!p){err='Email dan kata sandi wajib diisi.';return render(true)}
+ const u=USERS.find(u=>u.email===e&&u.pw===p);
+ if(!u){err='Email atau kata sandi salah.';return render(true)}
+ if(u.role!==role){err=u.role==='admin'?'Ini akun admin. Pilih tab Admin.':'Ini akun pengguna. Pilih tab Pengguna.';return render(true)}
+ me=u;err='';msg='';regs[u.email]=regs[u.email]||[];render();window.scrollTo(0,0);
+}
+function logout(){me=null;err='';confirmId=null;render()}
+
+function shell(body){
+ return `<header class="top"><div class="in"><div class="brand">Event<b>Kita</b></div>
+ <span class="chip">${me.role==='admin'?'Admin':'Pengguna'}</span><span>${esc(me.name)}</span>
+ <button class="btn ghost" onclick="logout()">Keluar</button></div></header>
+ <div class="wrap">${body}</div>`;
+}
+function userView(){
+ const mine=regs[me.email];
+ const cards=events.map(e=>{
+  const on=mine.includes(e.id),full=e.r>=e.q,pct=Math.round(e.r/e.q*100);
+  return `<div class="card ev"><div class="cat">${esc(e.c)}</div><h3>${esc(e.t)}</h3>
+  <p>${fmt(e.d)}</p><p>${esc(e.l)}</p>
+  <div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="row"><span>${e.r}/${e.q} terdaftar</span>
+  <button class="btn ${on?'ghost':''}" ${(!on&&full)?'disabled':''} onclick="toggleReg(${e.id})">${on?'Batalkan':full?'Penuh':'Daftar'}</button></div></div>`}).join('');
+ const hist=mine.length?`<div class="scroll"><table><tr><th>Event</th><th>Tanggal</th><th>Lokasi</th></tr>${mine.map(id=>{const e=events.find(x=>x.id===id);return e?`<tr><td>${esc(e.t)}</td><td>${fmt(e.d)}</td><td>${esc(e.l)}</td></tr>`:''}).join('')}</table></div>`:`<div class="empty">Belum ada pendaftaran. Pilih event di atas lalu tekan Daftar.</div>`;
+ return shell(`<h2>Halo, ${esc(me.name)}</h2>
+ <div class="stats"><div class="card stat"><small>Event tersedia</small><div>${events.length}</div></div>
+ <div class="card stat"><small>Pendaftaran saya</small><div>${mine.length}</div></div></div>
+ <h2>Daftar event</h2><div class="grid">${cards}</div>
+ <div class="sec card"><h2>Riwayat pendaftaran</h2>${hist}</div>`);
+}
+function toggleReg(id){
+ const m=regs[me.email],e=events.find(x=>x.id===id),i=m.indexOf(id);
+ if(i>=0){m.splice(i,1);e.r--}else if(e.r<e.q){m.push(id);e.r++}
+ render();
+}
+function adminView(){
+ const total=events.reduce((a,e)=>a+e.r,0);
+ const rows=events.map(e=>`<tr><td>${esc(e.t)}</td><td>${fmt(e.d)}</td><td>${esc(e.l)}</td><td>${e.r}/${e.q}</td>
+ <td>${confirmId===e.id?`<button class="btn" onclick="delEv(${e.id})">Yakin hapus</button> <button class="btn ghost" onclick="confirmId=null;render()">Batal</button>`:`<button class="btn ghost" onclick="confirmId=${e.id};render()">Hapus</button>`}</td></tr>`).join('');
+ return shell(`<h2>Panel admin</h2>
+ <div class="stats"><div class="card stat"><small>Total event</small><div>${events.length}</div></div>
+ <div class="card stat"><small>Total pendaftar</small><div>${total}</div></div></div>
+ <div class="card"><h2>Tambah event</h2>
+ <div class="form">
+  <div><label for="nt">Judul</label><input id="nt"></div>
+  <div><label for="nd">Tanggal</label><input id="nd" type="date"></div>
+  <div><label for="nl">Lokasi</label><input id="nl"></div>
+  <div><label for="nq">Kuota</label><input id="nq" type="number" min="1" value="50"></div>
+  <button class="btn blue" onclick="addEv()">Tambah</button></div>
+ <div class="err" id="aerr" role="alert"></div></div>
+ <div class="sec card"><h2>Kelola event</h2><div class="scroll"><table><tr><th>Judul</th><th>Tanggal</th><th>Lokasi</th><th>Kuota</th><th></th></tr>${rows||''}</table></div>
+ ${events.length?'':'<div class="empty">Belum ada event.</div>'}</div>`);
+}
+function addEv(){
+ const t=$('#nt').value.trim(),d=$('#nd').value,l=$('#nl').value.trim(),q=parseInt($('#nq').value,10);
+ if(!t||!d||!l||!(q>0)){$('#aerr').textContent='Lengkapi semua kolom dengan benar.';return}
+ events.push({id:nextId++,t,d,l,q,r:0,c:'Umum'});render();
+}
+function delEv(id){
+ events=events.filter(e=>e.id!==id);Object.values(regs).forEach(a=>{const i=a.indexOf(id);if(i>=0)a.splice(i,1)});
+ confirmId=null;render();
+}
+function render(keep){
+ const em=keep&&$('#em')?$('#em').value:'';
+ $('#app').innerHTML=!me?loginView():me.role==='admin'?adminView():userView();
+ if(keep&&$('#em'))$('#em').value=em;
+}
+render();
+</script>
+</body>
+</html>

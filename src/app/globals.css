@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-merah: #A51931;
+  --color-merah-tua: #82121f;
+  --color-biru: #2D2A4A;
+  --color-biru-muda: #ECEAF4;
+  --color-putih: #F4F5F8;
+  --color-garis: #DCDDE8;
+  --color-teks: #1c1b2e;
+  --color-redup: #5d5c73;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+}
+
+html { scroll-padding-top: 5rem; }
+body { background: var(--color-putih); color: var(--color-teks); font-family: var(--font-sans); }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+
+/* Garis bendera Thailand: merah, putih, biru (2x), putih, merah */
+.bendera {
+  height: 10px;
+  background: linear-gradient(#A51931 0 16.6%, #F4F5F8 0 33.3%, #2D2A4A 0 66.6%, #F4F5F8 0 83.3%, #A51931 0);
+}
+
+@layer components {
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .6rem; padding: .65rem 1.1rem; font-weight: 600; font-size: .9rem; cursor: pointer; border: 1px solid transparent; transition: background .15s, border-color .15s; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-merah { background: var(--color-merah); color: #fff; }
+  .btn-merah:hover:not(:disabled) { background: var(--color-merah-tua); }
+  .btn-biru { background: var(--color-biru); color: #fff; }
+  .btn-biru:hover:not(:disabled) { background: #1d1b35; }
+  .btn-garis { background: #fff; border-color: var(--color-garis); color: var(--color-teks); }
+  .btn-garis:hover:not(:disabled) { border-color: var(--color-biru); }
+  .kartu { background: #fff; border: 1px solid var(--color-garis); border-radius: 1rem; }
+  .input { width: 100%; border: 1px solid var(--color-garis); border-radius: .6rem; padding: .6rem .8rem; background: #fff; }
+  .label { display: block; font-size: .8rem; font-weight: 600; margin: .9rem 0 .25rem; }
+}
+:focus-visible { outline: 2px solid var(--color-merah); outline-offset: 2px; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
