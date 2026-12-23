@@ -76,7 +76,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
             <Link to={isLogin ? "/register" : "/login"} className="font-semibold text-thai-red hover:underline">{isLogin ? "Buat akun" : "Masuk"}</Link>
           </p>
           {/* Info akun demo untuk pengujian */}
-          {isLogin && <p className="rounded-md bg-thai-blue-soft px-3 py-2 text-xs text-thai-blue">Demo: admin@eventkita.test atau dini@eventkita.test, sandi <b>password123</b></p>}
+          {isLogin && <p className="rounded-md bg-thai-blue-soft px-3 py-2 text-xs text-thai-blue">Demo pengguna: dini@eventkita.test, sandi <b>password123</b></p>}
         </form>
       </div>
     </div>
