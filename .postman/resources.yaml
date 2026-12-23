@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: 5b3d9d24-67da-40d4-850c-3424f903df55
+
+localResources:
+  collections:
+    - ../backend/docs/EventKita.postman_collection.json
