@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@layer base {
+  body { @apply bg-paper text-thai-blue-deep font-sans antialiased; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { outline: 2px solid #A51931; outline-offset: 2px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-red { @apply btn bg-thai-red text-white hover:bg-thai-red-dark; }
+  .btn-blue { @apply btn bg-thai-blue text-white hover:bg-thai-blue-deep; }
+  .btn-ghost { @apply btn border border-line bg-white text-thai-blue hover:bg-thai-blue-soft; }
+  .field { @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-thai-blue-deep placeholder:text-thai-blue/40 focus:border-thai-blue focus:outline-none; }
+  .label { @apply mb-1 block text-sm font-medium text-thai-blue; }
+  .pill { @apply inline-flex items-center rounded-full bg-thai-blue-soft px-2.5 py-0.5 text-xs font-medium text-thai-blue; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
