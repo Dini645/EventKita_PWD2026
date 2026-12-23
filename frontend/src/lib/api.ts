@@ -1,7 +1,7 @@
 import { clearToken, getToken } from "./token"; // fungsi ambil & hapus token di browser
 
 // Alamat backend: dari environment variable, atau localhost jika belum diatur
-const BASE = (import.meta.env.VITE_API_URL as string | undefined) ?? "http://localhost:8000/api";
+const BASE = import.meta.env.VITE_API_URL || "http://localhost:8000/api";
 
 /** Error khusus API: menyimpan pesan, kode status, dan detail validasi. */
 export class ApiError extends Error {
