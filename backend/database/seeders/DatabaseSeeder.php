@@ -1,7 +1,5 @@
-
 <?php
 
-// Menentukan namespace untuk class seeder
 namespace Database\Seeders;
 
 // Mengimpor model yang digunakan
@@ -53,7 +51,7 @@ class DatabaseSeeder extends Seeder
         foreach (['Seminar', 'Workshop', 'Lomba', 'Komunitas'] as $name) {
 
             // Membuat kategori jika belum tersedia
-            // Jika sudah ada, kategori yang lama akan digunakan
+            // Jika sudah ada, kategori lama akan digunakan
             $categories[$name] = Category::firstOrCreate(
                 ['name' => $name]
             );
