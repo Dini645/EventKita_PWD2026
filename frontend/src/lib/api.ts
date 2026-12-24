@@ -34,8 +34,10 @@ export async function api<T = unknown>(path: string, opts: { method?: string; bo
   const data = await res.json().catch(() => ({}));
 
   // Sesi habis: hapus token dan kembali ke halaman login
-  if (res.status === 401 && token) { clearToken(); window.location.href = "/login"; }
-
+ if (res.status === 401 && token) {
+  clearToken();
+  window.location.href = `${import.meta.env.BASE_URL}login`; 
+}
   // Status selain 2xx dianggap error
   if (!res.ok) throw new ApiError(data.message ?? `Terjadi kesalahan (${res.status}).`, res.status, data.errors);
   return data as T;

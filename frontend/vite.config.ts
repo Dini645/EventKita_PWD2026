@@ -6,9 +6,10 @@ export default defineConfig({
   plugins: [react()],
   base: '/eventkita/',
 
-  // konfigurasi resolve tetap seperti semula
   resolve: {
-    // pertahankan isi konfigurasi alias kamu
+    alias: {
+      "@": path.resolve(__dirname, "src"),
+    },
   },
 
   server: { port: 5173 },
