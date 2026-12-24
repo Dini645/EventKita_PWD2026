@@ -4,6 +4,12 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: { "@": path.resolve(__dirname, "src") } },
+  base: '/eventkita/',
+
+  // konfigurasi resolve tetap seperti semula
+  resolve: {
+    // pertahankan isi konfigurasi alias kamu
+  },
+
   server: { port: 5173 },
 });
